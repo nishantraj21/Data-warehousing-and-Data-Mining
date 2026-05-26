@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Warehousing & Mining – Complete Study Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #faf7f2;
+    --cream: #f0ebe0;
+    --accent: #c0392b;
+    --gold: #b8860b;
+    --teal: #0e6674;
+    --muted: #6b6560;
+    --border: #d4c9b8;
+    --highlight: #fff3cd;
+    --module-colors: #c0392b, #0e6674, #7b2d8b, #1a6b3c, #b8530b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 59px, rgba(255,255,255,.04) 60px
+    ), repeating-linear-gradient(
+      90deg, transparent, transparent 59px, rgba(255,255,255,.04) 60px
+    );
+  }
+  .cover-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 16px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    position: relative;
+    max-width: 800px;
+  }
+  .cover h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(250,247,242,.65);
+    margin-top: 20px;
+    max-width: 500px;
+    position: relative;
+  }
+  .cover-modules {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 48px;
+    position: relative;
+  }
+  .cover-mod {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 8px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .1em;
+  }
+  .cover-note {
+    margin-top: 60px;
+    font-size: 13px;
+    color: rgba(250,247,242,.4);
+    font-style: italic;
+    position: relative;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--cream);
+    border-bottom: 2px solid var(--border);
+    padding: 56px 0;
+  }
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color .2s, background .2s;
+  }
+  .toc-item:hover { border-color: var(--accent); background: #fff; }
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    min-width: 32px;
+  }
+  .toc-text strong { display: block; font-size: 13px; font-weight: 600; }
+  .toc-text span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* ── Module Header ── */
+  .module-header {
+    padding: 64px 0 0;
+    border-top: 6px solid var(--ink);
+    margin-top: 56px;
+  }
+  .module-header:first-child { margin-top: 0; }
+  .mod-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .mod-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  .mod-title .accent { color: var(--accent); }
+  .mod-divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--ink), transparent);
+    margin: 20px 0 36px;
+    width: 120px;
+  }
+
+  /* ── Topic Section ── */
+  .topic {
+    margin-bottom: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topic:last-child { border-bottom: none; }
+
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .topic-title::after {
+    content: '7 marks';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--paper);
+    background: var(--accent);
+    padding: 2px 8px;
+    font-style: normal;
+    flex-shrink: 0;
+  }
+
+  p { margin-bottom: 10px; }
+
+  /* ── Definition Box ── */
+  .def {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    padding: 14px 20px;
+    margin: 16px 0;
+    font-style: italic;
+  }
+  .def strong { font-style: normal; display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+
+  /* ── Key Points ── */
+  .key-points {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .key-points h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .key-points ul { list-style: none; padding: 0; }
+  .key-points ul li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+  }
+  .key-points ul li:last-child { border-bottom: none; }
+  .key-points ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 7px;
+  }
+  .key-points ul li strong { color: var(--ink); }
+
+  /* ── Info Grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .info-card {
+    border: 1px solid var(--border);
+    padding: 16px;
+    background: #fff;
+  }
+  .info-card h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .info-card p { font-size: 13.5px; margin: 0; }
+
+  /* ── Callout ── */
+  .callout {
+    background: var(--highlight);
+    border: 1px solid #f0c040;
+    border-left: 4px solid var(--gold);
+    padding: 14px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--gold); }
+
+  /* ── Comparison Table ── */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--cream); }
+  tr:hover td { background: #fff3e0; }
+
+  /* ── Diagram Box ── */
+  .diagram {
+    background: var(--ink);
+    color: #a8d8a8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 24px 28px;
+    margin: 16px 0;
+    line-height: 1.9;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* ── Exam Tip ── */
+  .exam-tip {
+    background: #ffeef0;
+    border: 1px dashed var(--accent);
+    padding: 12px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+  .exam-tip::before {
+    content: '✏ EXAM TIP: ';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,247,242,.5);
+    text-align: center;
+    padding: 40px;
+    margin-top: 80px;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .05em;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 18px; }
+    .diagram { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Complete Study Notes · 7 Marks Per Topic</div>
+  <h1>Data Warehousing<br>&amp; <em>Data Mining</em></h1>
+  <p class="cover-sub">All 5 Modules · Easy Language · Exam Ready</p>
+  <div class="cover-modules">
+    <span class="cover-mod">Module 1 · Warehousing</span>
+    <span class="cover-mod">Module 2 · Mining</span>
+    <span class="cover-mod">Module 3 · Classification</span>
+    <span class="cover-mod">Module 4 · Clustering</span>
+    <span class="cover-mod">Module 5 · Web Mining</span>
+  </div>
+  <p class="cover-note">Each topic explained clearly for 7-mark exam answers</p>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="container">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#mod1">
+        <span class="toc-num">1</span>
+        <div class="toc-text"><strong>Data Warehousing & Business Analysis</strong><span>Components, Architecture, OLAP, Schemas</span></div>
+      </a>
+      <a class="toc-item" href="#mod2">
+        <span class="toc-num">2</span>
+        <div class="toc-text"><strong>Data Mining</strong><span>Preprocessing, Association Rules, Frequent Itemsets</span></div>
+      </a>
+      <a class="toc-item" href="#mod3">
+        <span class="toc-num">3</span>
+        <div class="toc-text"><strong>Classification & Prediction</strong><span>Decision Trees, Bayesian, SVM, Backpropagation</span></div>
+      </a>
+      <a class="toc-item" href="#mod4">
+        <span class="toc-num">4</span>
+        <div class="toc-text"><strong>Cluster Analysis</strong><span>Partitioning, Hierarchical, Density, Grid Methods</span></div>
+      </a>
+      <a class="toc-item" href="#mod5">
+        <span class="toc-num">5</span>
+        <div class="toc-text"><strong>Mining Complex Data</strong><span>Spatial, Multimedia, Text & Web Mining</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MODULE 1                                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="container">
+<section id="mod1">
+<div class="module-header">
+  <div class="mod-eyebrow">Module 1</div>
+  <div class="mod-title">Data Warehousing &amp; <span class="accent">Business Analysis</span></div>
+  <div class="mod-divider"></div>
+</div>
+
+<!-- 1.1 -->
+<div class="topic">
+  <div class="topic-title">1. Data Warehousing – Introduction &amp; Components</div>
+
+  <div class="def">
+    <strong>Definition</strong>
+    A Data Warehouse is a large, central storage system that collects data from many different sources in an organisation and organises it so that managers can analyse it and make better business decisions.
+  </div>
+
+  <p>Think of it like a big library. Different departments (sales, finance, HR) are like different bookshops. The data warehouse brings all the books together in one well-organised library so anyone can find what they need quickly.</p>
+
+  <div class="key-points">
+    <h4>Key Characteristics (W. H. Inmon's 4 features)</h4>
+    <ul>
+      <li><strong>Subject-Oriented:</strong> Organised around topics like Sales, Customer, Product — not around applications.</li>
+      <li><strong>Integrated:</strong> Data from all departments is combined and made consistent (same units, same formats).</li>
+      <li><strong>Time-Variant:</strong> Data is stored over long periods (months/years) so trends can be studied.</li>
+      <li><strong>Non-Volatile:</strong> Once data enters the warehouse, it is not deleted or changed — it stays permanent.</li>
+    </ul>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h5>Source Systems</h5>
+      <p>Operational databases (ERP, CRM, POS) from which raw data is extracted.</p>
+    </div>
+    <div class="info-card">
+      <h5>ETL Layer</h5>
+      <p>Extract, Transform, Load — cleans and moves data into the warehouse.</p>
+    </div>
+    <div class="info-card">
+      <h5>Data Store</h5>
+      <p>The central repository — the actual data warehouse database.</p>
+    </div>
+    <div class="info-card">
+      <h5>Metadata</h5>
+      <p>Data about data — tells us what each field means, its source, and format.</p>
+    </div>
+    <div class="info-card">
+      <h5>Query Tools</h5>
+      <p>Reporting software (Business Objects, Crystal Reports) to retrieve data.</p>
+    </div>
+    <div class="info-card">
+      <h5>OLAP Server</h5>
+      <p>Provides multidimensional analysis (slice, dice, drill-down).</p>
+    </div>
+  </div>
+
+  <div class="exam-tip">For a 7-mark answer: Write the definition (2 marks) + 4 characteristics with one-line explanations (4 marks) + name the components with a diagram (1 mark).</div>
+</div>
+
+<!-- 1.2 -->
+<div class="topic">
+  <div class="topic-title">2. Building a Data Warehouse – Architecture</div>
+
+  <p>Building a data warehouse is a step-by-step process. Data flows from source systems all the way to the end user who reads reports.</p>
+
+  <div class="diagram">Source Systems         ETL Process           Data Warehouse        End Users
+┌─────────────┐      ┌─────────────┐       ┌──────────────┐     ┌──────────────┐
+│  Sales DB   │─────▶│  Extract    │       │              │     │  Managers    │
+│  Finance DB │─────▶│  Transform  │──────▶│  Central DW  │────▶│  Analysts    │
+│  HR DB      │─────▶│  Load (ETL) │       │  (Fact +     │     │  Reports     │
+│  CRM        │      └─────────────┘       │  Dimension   │     └──────────────┘
+└─────────────┘                            │  Tables)     │
+                                           └──────────────┘
+                     Data Marts (subsets for each department)
+                     ┌─────────┐  ┌─────────┐  ┌─────────┐
+                     │ Sales   │  │Finance  │  │  HR     │
+                     │  Mart   │  │  Mart   │  │  Mart   │
+                     └─────────┘  └─────────┘  └─────────┘</div>
+
+  <div class="key-points">
+    <h4>Three-Tier Architecture</h4>
+    <ul>
+      <li><strong>Bottom Tier (Data Source Layer):</strong> All operational databases and external data sources. ETL tools extract and load data here.</li>
+      <li><strong>Middle Tier (OLAP Server):</strong> The actual data warehouse. Organises data in multidimensional cubes for fast analysis.</li>
+      <li><strong>Top Tier (Front-end Tools):</strong> Query tools, reporting tools, dashboards, and data mining applications used by analysts.</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <strong>Data Mart vs Data Warehouse:</strong> A data mart is a small, department-specific subset of the data warehouse. Example: Marketing Data Mart contains only marketing-related data. A data warehouse contains data from the entire organisation.
+  </div>
+</div>
+
+<!-- 1.3 -->
+<div class="topic">
+  <div class="topic-title">3. DBMS Schemas for Decision Support (Star, Snowflake, Fact Constellation)</div>
+
+  <p>A schema is the structure/design of a database. For decision support (analysis), three special schemas are used:</p>
+
+  <div class="key-points">
+    <h4>1. Star Schema</h4>
+    <ul>
+      <li>One central <strong>Fact Table</strong> surrounded by multiple <strong>Dimension Tables</strong>.</li>
+      <li>Looks like a star — fact table in the middle, dimensions on the outside.</li>
+      <li>Fact table stores measurable data (sales amount, quantity sold).</li>
+      <li>Dimension tables store descriptive data (product name, customer name, date).</li>
+      <li><strong>Advantage:</strong> Simple, fast queries. Easy to understand.</li>
+    </ul>
+  </div>
+
+  <div class="diagram">         [Time Dim]
+              │
+ [Product]──[FACT TABLE]──[Customer]
+   Dim       │ (Sales, Qty)    Dim
+             │
+         [Location Dim]</div>
+
+  <div class="key-points">
+    <h4>2. Snowflake Schema</h4>
+    <ul>
+      <li>Extension of star schema — dimension tables are <strong>normalised</strong> (broken into smaller tables).</li>
+      <li>Looks like a snowflake because dimension tables branch out further.</li>
+      <li>Example: Product dimension splits into Product → Category → Department.</li>
+      <li><strong>Advantage:</strong> Less storage. <strong>Disadvantage:</strong> More complex queries.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>3. Fact Constellation (Galaxy Schema)</h4>
+    <ul>
+      <li>Multiple fact tables share the same dimension tables.</li>
+      <li>Used for complex business environments (sales + inventory share the same time and product dimensions).</li>
+      <li>Also called <strong>Galaxy Schema</strong>.</li>
+      <li>Most flexible but most complex.</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Feature</th><th>Star Schema</th><th>Snowflake</th><th>Fact Constellation</th></tr>
+      <tr><td>Complexity</td><td>Simple</td><td>Medium</td><td>Complex</td></tr>
+      <tr><td>Redundancy</td><td>High</td><td>Low</td><td>Low</td></tr>
+      <tr><td>Query Speed</td><td>Fast</td><td>Slower</td><td>Medium</td></tr>
+      <tr><td>Fact Tables</td><td>One</td><td>One</td><td>Many</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 1.4 -->
+<div class="topic">
+  <div class="topic-title">4. Data Extraction, Cleanup &amp; Transformation (ETL)</div>
+
+  <p>Before data enters the warehouse, it must be cleaned and converted to a uniform format. This is done by ETL tools.</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h5>E – Extraction</h5>
+      <p>Data is pulled from multiple source systems — databases, flat files, spreadsheets, web APIs. Extraction can be full (all data) or incremental (only new/changed data).</p>
+    </div>
+    <div class="info-card">
+      <h5>T – Transformation</h5>
+      <p>Cleaning and converting data: fixing errors, removing duplicates, converting formats (e.g. DD/MM/YYYY → YYYY-MM-DD), standardising units and codes.</p>
+    </div>
+    <div class="info-card">
+      <h5>L – Loading</h5>
+      <p>Cleaned data is loaded into the data warehouse. Can be full load (all at once) or incremental load (add only new records).</p>
+    </div>
+  </div>
+
+  <div class="key-points">
+    <h4>Common Data Problems Fixed During ETL</h4>
+    <ul>
+      <li><strong>Missing values:</strong> Fill with average, median, or flag as unknown.</li>
+      <li><strong>Duplicate records:</strong> Same customer appears twice — merge them.</li>
+      <li><strong>Inconsistent formats:</strong> "Male" vs "M" vs "1" — standardise to one format.</li>
+      <li><strong>Outliers:</strong> Unusually high or low values checked and corrected.</li>
+      <li><strong>Wrong data type:</strong> A date stored as text — convert to proper date type.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">Remember: ETL = Extract → Transform → Load. Always explain each step. Common tools: Informatica, Talend, Microsoft SSIS.</div>
+</div>
+
+<!-- 1.5 -->
+<div class="topic">
+  <div class="topic-title">5. Metadata &amp; Query Tools</div>
+
+  <div class="def">
+    <strong>Metadata</strong>
+    "Data about data." Metadata describes what each piece of data means, where it came from, when it was last updated, and in what format it is stored.
+  </div>
+
+  <div class="key-points">
+    <h4>Types of Metadata</h4>
+    <ul>
+      <li><strong>Technical Metadata:</strong> Database schema, table names, column names, data types, indexes.</li>
+      <li><strong>Business Metadata:</strong> Business definitions, rules, ownership — e.g. "Revenue = Sales − Returns."</li>
+      <li><strong>Operational Metadata:</strong> When ETL last ran, how many rows were loaded, error logs.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Query Tools and Applications</h4>
+    <ul>
+      <li><strong>Reporting Tools:</strong> Create standard reports — Crystal Reports, Business Objects.</li>
+      <li><strong>Ad-hoc Query Tools:</strong> Let users write their own queries without programming — SQL query builders.</li>
+      <li><strong>OLAP Tools:</strong> Provide multidimensional analysis — IBM Cognos, Microsoft Analysis Services.</li>
+      <li><strong>Dashboard Tools:</strong> Visual displays of KPIs — Tableau, Power BI.</li>
+      <li><strong>Data Mining Tools:</strong> Discover hidden patterns — Weka, RapidMiner.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 1.6 -->
+<div class="topic">
+  <div class="topic-title">6. OLAP – Online Analytical Processing</div>
+
+  <div class="def">
+    <strong>OLAP</strong>
+    OLAP is a technology that allows users to quickly analyse large amounts of data from multiple perspectives (dimensions) simultaneously. It is used for decision support, not day-to-day transactions.
+  </div>
+
+  <div class="key-points">
+    <h4>OLAP Operations (Most Important for Exam)</h4>
+    <ul>
+      <li><strong>Roll-up (Drill-up):</strong> Go from detailed data to summary. E.g., City → State → Country sales totals.</li>
+      <li><strong>Drill-down:</strong> Go from summary to detail. E.g., Annual → Quarterly → Monthly → Daily sales.</li>
+      <li><strong>Slice:</strong> Select one value of one dimension. E.g., Show all data only for Year = 2024.</li>
+      <li><strong>Dice:</strong> Select a sub-cube by choosing ranges in multiple dimensions. E.g., Year = 2023–2024 AND Region = North.</li>
+      <li><strong>Pivot (Rotate):</strong> Rotate the data cube to see it from a different angle/perspective.</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Type</th><th>Full Form</th><th>Storage</th><th>Speed</th><th>Best For</th></tr>
+      <tr><td>ROLAP</td><td>Relational OLAP</td><td>Relational DB</td><td>Slower</td><td>Large datasets</td></tr>
+      <tr><td>MOLAP</td><td>Multidimensional OLAP</td><td>Data Cubes</td><td>Fastest</td><td>Speed-critical analysis</td></tr>
+      <tr><td>HOLAP</td><td>Hybrid OLAP</td><td>Both</td><td>Medium</td><td>Balance of both</td></tr>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>OLTP vs OLAP:</strong> OLTP (Online Transaction Processing) handles daily operations like inserting orders. OLAP handles complex queries for analysis. OLTP = Many small, fast writes. OLAP = Few large, complex reads.
+  </div>
+
+  <div class="exam-tip">Always draw a small cube diagram for OLAP. Label dimensions (Time, Product, Region) and explain Slice, Dice, Drill-down, Roll-up with examples. That covers all 7 marks.</div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MODULE 2                                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="mod2">
+<div class="module-header">
+  <div class="mod-eyebrow">Module 2</div>
+  <div class="mod-title">Data Mining &amp; <span class="accent">Association Rules</span></div>
+  <div class="mod-divider"></div>
+</div>
+
+<!-- 2.1 -->
+<div class="topic">
+  <div class="topic-title">1. Data Mining – Introduction &amp; Functionalities</div>
+
+  <div class="def">
+    <strong>Data Mining</strong>
+    Data Mining is the process of discovering useful patterns, correlations, anomalies, and insights from large datasets using statistical, mathematical, and machine learning techniques. It is like "mining for gold" in mountains of data.
+  </div>
+
+  <div class="key-points">
+    <h4>Data Mining Functionalities (Tasks)</h4>
+    <ul>
+      <li><strong>Association Rule Mining:</strong> Find items that occur together frequently. Example: "Customers who buy bread also buy butter."</li>
+      <li><strong>Classification:</strong> Assign items to predefined categories. Example: Email = Spam or Not Spam.</li>
+      <li><strong>Clustering:</strong> Group similar items together without predefined categories. Example: Group customers by buying behaviour.</li>
+      <li><strong>Regression/Prediction:</strong> Predict a continuous value. Example: Predict house price based on size and location.</li>
+      <li><strong>Outlier Detection:</strong> Find unusual data points. Example: Fraudulent credit card transactions.</li>
+      <li><strong>Characterisation &amp; Discrimination:</strong> Summarise and compare classes. Example: Describe average loyal customer vs average churned customer.</li>
+    </ul>
+  </div>
+
+  <div class="diagram">KDD Process (Knowledge Discovery from Databases)
+
+Raw Data → [Selection] → Target Data → [Preprocessing] → Cleaned Data
+→ [Transformation] → Transformed Data → [Data Mining] → Patterns
+→ [Interpretation/Evaluation] → Knowledge</div>
+</div>
+
+<!-- 2.2 -->
+<div class="topic">
+  <div class="topic-title">2. Data Preprocessing – Cleaning, Integration &amp; Transformation</div>
+
+  <p>Real-world data is messy, incomplete, and inconsistent. Before mining, data must be preprocessed. This is the most time-consuming step (often 60–80% of the total effort).</p>
+
+  <div class="key-points">
+    <h4>Step 1: Data Cleaning</h4>
+    <ul>
+      <li><strong>Handle Missing Values:</strong> Ignore the row, fill with mean/median/mode, or use a prediction model.</li>
+      <li><strong>Remove Noise:</strong> Smooth out errors using binning (grouping values), regression, or clustering.</li>
+      <li><strong>Fix Inconsistencies:</strong> "New York" and "NY" and "N.Y." should all become the same value.</li>
+      <li><strong>Remove Duplicates:</strong> Same record appearing multiple times due to data entry errors.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Step 2: Data Integration</h4>
+    <ul>
+      <li>Combining data from multiple databases into one consistent store.</li>
+      <li><strong>Schema Integration:</strong> Two databases may call the same field "Customer_ID" and "Cust_No" — these must be matched.</li>
+      <li><strong>Detecting Redundancy:</strong> If one attribute can be derived from another (Age from Date of Birth), it's redundant.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Step 3: Data Transformation</h4>
+    <ul>
+      <li><strong>Normalisation:</strong> Scale values to a common range (0 to 1 or −1 to 1) so no attribute dominates due to size.</li>
+      <li><strong>Aggregation:</strong> Combine daily data into monthly summaries.</li>
+      <li><strong>Generalisation:</strong> Replace specific values with higher-level concepts (e.g., age 23 → "Young Adult").</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Step 4: Data Reduction</h4>
+    <ul>
+      <li><strong>Dimensionality Reduction:</strong> Remove irrelevant attributes (PCA – Principal Component Analysis).</li>
+      <li><strong>Numerosity Reduction:</strong> Use a smaller representative sample instead of all data.</li>
+      <li><strong>Data Compression:</strong> Encode data in a compressed form.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">For 7 marks: Explain all 4 steps (Cleaning, Integration, Transformation, Reduction) with 1–2 examples each. That's the perfect answer structure.</div>
+</div>
+
+<!-- 2.3 -->
+<div class="topic">
+  <div class="topic-title">3. Data Discretization &amp; Concept Hierarchy</div>
+
+  <div class="def">
+    <strong>Data Discretization</strong>
+    Converting continuous numerical data into discrete intervals or categories. Example: Age (continuous: 0–100) → Buckets: Child (0–12), Teen (13–19), Adult (20–59), Senior (60+).
+  </div>
+
+  <div class="key-points">
+    <h4>Methods of Discretization</h4>
+    <ul>
+      <li><strong>Binning:</strong> Sort data and divide into equal-width or equal-frequency bins.</li>
+      <li><strong>Histogram Analysis:</strong> Divide data into groups using a histogram.</li>
+      <li><strong>Clustering Analysis:</strong> Group values that are naturally close together.</li>
+      <li><strong>Decision Tree Analysis:</strong> Use information gain to find the best cut points.</li>
+    </ul>
+  </div>
+
+  <div class="def">
+    <strong>Concept Hierarchy</strong>
+    A concept hierarchy defines a sequence of mappings from lower-level (detailed) concepts to higher-level (general) concepts. It allows data mining at different levels of abstraction.
+  </div>
+
+  <div class="diagram">Example – Location Hierarchy:
+Street → City → State → Country → Continent
+
+Example – Product Hierarchy:
+Product_ID → Product_Name → Sub_Category → Category → All_Products
+
+Example – Time Hierarchy:
+Day → Week → Month → Quarter → Year</div>
+</div>
+
+<!-- 2.4 -->
+<div class="topic">
+  <div class="topic-title">4. Architecture of a Data Mining System</div>
+
+  <div class="key-points">
+    <h4>Major Components</h4>
+    <ul>
+      <li><strong>Database / Data Warehouse:</strong> The source of data — can be relational DB, data warehouse, or flat files.</li>
+      <li><strong>Database Server:</strong> Manages data access. Fetches relevant data based on user queries.</li>
+      <li><strong>Knowledge Base:</strong> Domain knowledge used to guide and evaluate the mining process. Contains concept hierarchies, user beliefs, and thresholds.</li>
+      <li><strong>Data Mining Engine:</strong> The core — contains modules for various mining tasks (association, classification, clustering, etc.).</li>
+      <li><strong>Pattern Evaluation Module:</strong> Evaluates discovered patterns using interestingness measures. Filters out trivial or uninteresting patterns.</li>
+      <li><strong>User Interface:</strong> Allows users to interact with the system — write queries, visualise results, give feedback.</li>
+    </ul>
+  </div>
+
+  <div class="diagram">┌─────────────────────────────────────────────────────────┐
+│                   User Interface                        │
+└──────────────────────────┬──────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────┐
+│              Pattern Evaluation Module                   │
+└──────────────────────────┬──────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────┐
+│               Data Mining Engine                         │
+│   (Association│Classification│Clustering│Prediction)     │
+└──────┬─────────────────────────────────────┬────────────┘
+       │                                     │
+┌──────▼──────┐                    ┌─────────▼──────────┐
+│  Database   │◀──────────────────▶│  Knowledge Base    │
+│  Server     │                    │  (Concept Hier.)   │
+└──────┬──────┘                    └────────────────────┘
+       │
+┌──────▼──────────────┐
+│  Database / DW      │
+└─────────────────────┘</div>
+</div>
+
+<!-- 2.5 -->
+<div class="topic">
+  <div class="topic-title">5. Association Rule Mining – Concepts &amp; Algorithms</div>
+
+  <div class="def">
+    <strong>Association Rule Mining</strong>
+    Discovering interesting relationships (associations) between variables in a large dataset. Most famous example: Market Basket Analysis — "If a customer buys diapers, they also buy beer."
+  </div>
+
+  <div class="key-points">
+    <h4>Key Terms (Must Know for Exam)</h4>
+    <ul>
+      <li><strong>Itemset:</strong> A collection of one or more items. E.g., {bread, butter, milk}.</li>
+      <li><strong>Support:</strong> How often an itemset appears in the dataset. Support(A→B) = Transactions with both A and B / Total transactions.</li>
+      <li><strong>Confidence:</strong> How often the rule is correct. Confidence(A→B) = Transactions with A and B / Transactions with A.</li>
+      <li><strong>Lift:</strong> Measures if the rule is better than random chance. Lift > 1 means positive association.</li>
+      <li><strong>Frequent Itemset:</strong> An itemset whose support is ≥ minimum support threshold (min_sup).</li>
+    </ul>
+  </div>
+
+  <div class="diagram">Example:
+Total Transactions = 1000
+Transactions with {Bread} = 600
+Transactions with {Butter} = 500
+Transactions with {Bread, Butter} = 400
+
+Support(Bread → Butter) = 400/1000 = 40%
+Confidence(Bread → Butter) = 400/600 = 66.7%
+Lift = Confidence / Support(Butter) = 0.667 / 0.5 = 1.33 (positive!)</div>
+
+  <div class="key-points">
+    <h4>Apriori Algorithm (Most Important)</h4>
+    <ul>
+      <li>Uses the <strong>Apriori Principle:</strong> "If an itemset is infrequent, all its supersets are also infrequent." This prunes the search space dramatically.</li>
+      <li><strong>Step 1:</strong> Find all frequent 1-itemsets (items meeting min_sup).</li>
+      <li><strong>Step 2:</strong> Generate candidate 2-itemsets from frequent 1-itemsets. Check their support. Keep only frequent ones.</li>
+      <li><strong>Step 3:</strong> Repeat — generate k-itemsets from frequent (k−1)-itemsets until no new frequent itemsets are found.</li>
+      <li><strong>Step 4:</strong> Generate association rules from frequent itemsets with confidence ≥ min_conf.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>FP-Growth Algorithm</h4>
+    <ul>
+      <li>Overcomes Apriori's weakness of generating too many candidate itemsets.</li>
+      <li>Compresses the database into an <strong>FP-Tree</strong> (Frequent Pattern Tree) structure.</li>
+      <li>Mines the FP-Tree without candidate generation — much faster.</li>
+      <li>Requires only <strong>2 scans</strong> of the database.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">Always state: Support formula, Confidence formula, Apriori principle, and 3–4 steps of Apriori. Draw a simple table showing transaction data and manual calculation for full marks.</div>
+</div>
+
+<!-- 2.6 -->
+<div class="topic">
+  <div class="topic-title">6. Mining Various Kinds of Association Rules</div>
+
+  <div class="key-points">
+    <h4>Types of Association Rules</h4>
+    <ul>
+      <li><strong>Single-dimensional:</strong> Involves one attribute. E.g., buys(bread) → buys(butter).</li>
+      <li><strong>Multi-dimensional:</strong> Involves multiple attributes. E.g., age(25–35) AND income(High) → buys(laptop).</li>
+      <li><strong>Multilevel:</strong> Uses concept hierarchies. E.g., buys(iPhone) → buys(Apple Watch). Or at higher level: buys(smartphone) → buys(smartwatch).</li>
+      <li><strong>Quantitative:</strong> Involves numerical (quantitative) attributes. E.g., age(30–40) → salary(60k–80k).</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Correlation Analysis vs Association</h4>
+    <ul>
+      <li>Association only says two items appear together frequently.</li>
+      <li>Correlation tells whether items are positively correlated, negatively correlated, or independent.</li>
+      <li><strong>Lift = 1:</strong> Independent. <strong>Lift &gt; 1:</strong> Positive correlation. <strong>Lift &lt; 1:</strong> Negative correlation.</li>
+      <li>A rule with high confidence may still be misleading — correlation analysis adds depth.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Constraint-Based Association Mining</h4>
+    <ul>
+      <li>Instead of finding all rules, the user specifies constraints to focus the search.</li>
+      <li><strong>Knowledge type constraints:</strong> Only mine association rules (not clustering).</li>
+      <li><strong>Data constraints:</strong> Only mine data from the Electronics category.</li>
+      <li><strong>Dimension constraints:</strong> Only consider Product and Customer dimensions.</li>
+      <li><strong>Interestingness constraints:</strong> Only rules with support ≥ 5% and confidence ≥ 70%.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MODULE 3                                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="mod3">
+<div class="module-header">
+  <div class="mod-eyebrow">Module 3</div>
+  <div class="mod-title">Classification &amp; <span class="accent">Prediction</span></div>
+  <div class="mod-divider"></div>
+</div>
+
+<!-- 3.1 -->
+<div class="topic">
+  <div class="topic-title">1. Issues in Classification &amp; Prediction</div>
+
+  <div class="def">
+    <strong>Classification</strong>
+    The process of finding a model that describes and distinguishes data classes so it can be used to predict the class of unknown objects. Example: Is this loan applicant "High Risk" or "Low Risk"?
+  </div>
+
+  <div class="key-points">
+    <h4>Key Issues</h4>
+    <ul>
+      <li><strong>Overfitting:</strong> Model learns training data too well (including noise) and fails on new data. Solution: Pruning, cross-validation.</li>
+      <li><strong>Underfitting:</strong> Model is too simple and fails even on training data. Solution: Use more complex algorithms.</li>
+      <li><strong>Missing Values:</strong> How to handle missing attribute values during training and testing.</li>
+      <li><strong>Irrelevant Attributes:</strong> Too many attributes slow learning and reduce accuracy. Solution: Feature selection.</li>
+      <li><strong>Imbalanced Classes:</strong> If 95% of emails are not spam and only 5% are spam, a classifier always predicting "not spam" gets 95% accuracy but is useless.</li>
+      <li><strong>Scalability:</strong> Algorithm must work efficiently on very large datasets.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3.2 -->
+<div class="topic">
+  <div class="topic-title">2. Decision Tree Classification</div>
+
+  <div class="def">
+    <strong>Decision Tree</strong>
+    A tree-like flowchart where internal nodes represent attribute tests, branches represent outcomes of the test, and leaf nodes represent class labels. Very intuitive — mirrors human decision-making.
+  </div>
+
+  <div class="diagram">           [Is Outlook = Sunny?]
+                /        \
+             Yes           No
+              /              \
+    [Humidity > 80?]    [Is Windy = TRUE?]
+     /        \             /      \
+   High       Low        Yes        No
+    |          |          |          |
+  NO          YES         NO        YES
+(Don't play) (Play)   (Don't play) (Play)</div>
+
+  <div class="key-points">
+    <h4>Building a Decision Tree – ID3 Algorithm</h4>
+    <ul>
+      <li><strong>Step 1:</strong> Calculate Entropy of the dataset. Entropy measures impurity/disorder. Entropy = 0 means all same class (pure); Entropy = 1 means equal split (most impure).</li>
+      <li><strong>Step 2:</strong> Calculate Information Gain for each attribute. Gain = Entropy(Parent) − Weighted Entropy(Children).</li>
+      <li><strong>Step 3:</strong> Select the attribute with the highest Information Gain as the root/split node.</li>
+      <li><strong>Step 4:</strong> Recursively repeat for each branch until all leaves are pure or stopping criterion is met.</li>
+    </ul>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card"><h5>Advantage</h5><p>Easy to understand and visualise. No need for feature normalisation. Handles both numerical and categorical data.</p></div>
+    <div class="info-card"><h5>Disadvantage</h5><p>Prone to overfitting. Sensitive to small changes in data. Biased towards attributes with more categories.</p></div>
+  </div>
+
+  <div class="callout">
+    <strong>Pruning:</strong> Removing branches that have little power in classifying instances. Reduces overfitting. Two types: Pre-pruning (stop early) and Post-pruning (prune after full tree is built).
+  </div>
+</div>
+
+<!-- 3.3 -->
+<div class="topic">
+  <div class="topic-title">3. Bayesian Classification</div>
+
+  <div class="def">
+    <strong>Naïve Bayes Classifier</strong>
+    Based on Bayes' Theorem. It calculates the probability that a data point belongs to each class and assigns it to the class with the highest probability. Called "naïve" because it assumes all attributes are independent of each other.
+  </div>
+
+  <div class="diagram">Bayes' Theorem:
+P(Class | Data) = P(Data | Class) × P(Class) / P(Data)
+
+Example: Is email SPAM or NOT SPAM?
+P(Spam | "free money") = P("free money" | Spam) × P(Spam) / P("free money")
+
+If P(Spam | "free money") > P(Ham | "free money") → classify as SPAM</div>
+
+  <div class="key-points">
+    <h4>Steps of Naïve Bayes</h4>
+    <ul>
+      <li><strong>Step 1:</strong> Calculate prior probability P(Class) for each class from training data.</li>
+      <li><strong>Step 2:</strong> Calculate likelihood P(Attribute | Class) for each attribute value in each class.</li>
+      <li><strong>Step 3:</strong> Multiply all likelihoods × prior for each class (naïve = independence assumption).</li>
+      <li><strong>Step 4:</strong> Assign the class with the highest posterior probability.</li>
+    </ul>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card"><h5>Advantages</h5><p>Fast, simple, works well with small data. Excellent for text classification (spam filtering). Handles missing data well.</p></div>
+    <div class="info-card"><h5>Disadvantages</h5><p>Assumes attribute independence (rarely true in practice). Poor when attributes are correlated.</p></div>
+  </div>
+</div>
+
+<!-- 3.4 -->
+<div class="topic">
+  <div class="topic-title">4. Backpropagation (Neural Network Classification)</div>
+
+  <div class="def">
+    <strong>Backpropagation</strong>
+    A supervised learning algorithm for training multi-layer neural networks. It works by feeding data forward through the network (forward pass), computing the error, then propagating the error backwards to update weights (backward pass).
+  </div>
+
+  <div class="diagram">Neural Network Structure:
+
+Input Layer    Hidden Layer    Output Layer
+  [x1]  ───────  [h1]  ─────────  [y1]
+  [x2]  ───────  [h2]  ─────────  [y2]
+  [x3]  ───────  [h3]
+                 [h4]
+
+Each connection has a weight (w).
+Backprop adjusts weights to minimise error.</div>
+
+  <div class="key-points">
+    <h4>Algorithm Steps</h4>
+    <ul>
+      <li><strong>Step 1 – Initialise:</strong> Set random small weights for all connections.</li>
+      <li><strong>Step 2 – Forward Pass:</strong> Input data flows through layers. Each node computes: output = activation_function(weighted sum of inputs).</li>
+      <li><strong>Step 3 – Calculate Error:</strong> Compare network output with actual label. Error = Actual − Predicted.</li>
+      <li><strong>Step 4 – Backward Pass:</strong> Propagate error backwards. Use gradient descent to calculate how much each weight contributed to the error.</li>
+      <li><strong>Step 5 – Update Weights:</strong> w = w − learning_rate × gradient.</li>
+      <li><strong>Step 6 – Repeat:</strong> Iterate over all training examples for many epochs until error is minimised.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">Key terms to mention: Activation function (sigmoid), Learning rate, Epoch, Gradient descent, Hidden layers, Overfitting (solution: dropout). This shows depth for 7 marks.</div>
+</div>
+
+<!-- 3.5 -->
+<div class="topic">
+  <div class="topic-title">5. Support Vector Machines (SVM)</div>
+
+  <div class="def">
+    <strong>SVM</strong>
+    A classification algorithm that finds the optimal hyperplane (decision boundary) that maximises the margin (distance) between the two classes. The data points closest to the hyperplane are called support vectors.
+  </div>
+
+  <div class="diagram">         Class A (●)      Class B (○)
+              ●   ●                ○   ○
+                ●   ← margin →  ○   ○
+                   ●  |  ○
+                      | Hyperplane (maximum margin)
+                support vectors are the closest points to the line</div>
+
+  <div class="key-points">
+    <h4>Key Concepts</h4>
+    <ul>
+      <li><strong>Hyperplane:</strong> The decision boundary separating two classes. In 2D it's a line; in 3D a plane; in higher dimensions a hyperplane.</li>
+      <li><strong>Support Vectors:</strong> The data points that are closest to the hyperplane and determine its position.</li>
+      <li><strong>Margin:</strong> The distance between the hyperplane and the nearest support vectors. SVM maximises this margin.</li>
+      <li><strong>Kernel Trick:</strong> When data is not linearly separable, SVM uses kernel functions (RBF, polynomial) to project data into higher dimensions where it becomes separable.</li>
+      <li><strong>Soft Margin SVM:</strong> Allows some misclassification (controlled by parameter C) to handle noisy, real-world data.</li>
+    </ul>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card"><h5>Advantages</h5><p>Works well in high dimensions. Effective when number of features > number of samples. Robust to overfitting with proper kernel.</p></div>
+    <div class="info-card"><h5>Disadvantages</h5><p>Slow to train on large datasets. Choosing the right kernel is tricky. Hard to interpret.</p></div>
+  </div>
+</div>
+
+<!-- 3.6 -->
+<div class="topic">
+  <div class="topic-title">6. Accuracy, Evaluation &amp; Ensemble Methods</div>
+
+  <div class="key-points">
+    <h4>Accuracy &amp; Error Measures</h4>
+    <ul>
+      <li><strong>Accuracy:</strong> (Correctly classified instances) / (Total instances) × 100%.</li>
+      <li><strong>Error Rate:</strong> 1 − Accuracy.</li>
+      <li><strong>Precision:</strong> Of all predicted positives, how many are actually positive? TP / (TP + FP).</li>
+      <li><strong>Recall (Sensitivity):</strong> Of all actual positives, how many were found? TP / (TP + FN).</li>
+      <li><strong>F1 Score:</strong> Harmonic mean of Precision and Recall. Best single measure when classes are imbalanced.</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th></th><th>Predicted: Yes</th><th>Predicted: No</th></tr>
+      <tr><td><strong>Actual: Yes</strong></td><td>TP (True Positive)</td><td>FN (False Negative)</td></tr>
+      <tr><td><strong>Actual: No</strong></td><td>FP (False Positive)</td><td>TN (True Negative)</td></tr>
+    </table>
+  </div>
+
+  <div class="key-points">
+    <h4>Evaluation Methods</h4>
+    <ul>
+      <li><strong>Holdout Method:</strong> Split data into training (70%) and testing (30%). Simple but result depends on split.</li>
+      <li><strong>k-Fold Cross Validation:</strong> Divide data into k equal parts. Train on k−1 parts, test on remaining part. Repeat k times. Average the results. Most reliable method.</li>
+      <li><strong>Leave-One-Out:</strong> k = total number of instances. Thorough but very slow.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Ensemble Methods</h4>
+    <ul>
+      <li><strong>Bagging (Bootstrap Aggregating):</strong> Train multiple classifiers on different random subsets of training data. Combine by majority voting. Example: Random Forest.</li>
+      <li><strong>Boosting:</strong> Train classifiers sequentially — each new classifier focuses on the mistakes of the previous one. Example: AdaBoost, XGBoost.</li>
+      <li><strong>Why Ensemble?</strong> A group of weak classifiers together can make a very strong classifier. "Wisdom of the crowd."</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MODULE 4                                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="mod4">
+<div class="module-header">
+  <div class="mod-eyebrow">Module 4</div>
+  <div class="mod-title">Cluster <span class="accent">Analysis</span></div>
+  <div class="mod-divider"></div>
+</div>
+
+<!-- 4.1 -->
+<div class="topic">
+  <div class="topic-title">1. Cluster Analysis – Introduction &amp; Types of Data</div>
+
+  <div class="def">
+    <strong>Clustering</strong>
+    Clustering is the process of grouping a set of objects so that objects in the same group (cluster) are more similar to each other than to objects in other groups. It is an unsupervised learning technique — no class labels are needed.
+  </div>
+
+  <div class="callout">
+    <strong>Classification vs Clustering:</strong> Classification is supervised (we know the classes). Clustering is unsupervised (we discover the groups). Example: Classification = sorting emails into pre-labelled folders. Clustering = letting an algorithm group emails automatically.
+  </div>
+
+  <div class="key-points">
+    <h4>Types of Data in Cluster Analysis</h4>
+    <ul>
+      <li><strong>Interval-scaled variables:</strong> Continuous data like height, weight, age. Use Euclidean distance.</li>
+      <li><strong>Binary variables:</strong> Two states only (0 or 1). Use Jaccard coefficient or simple matching.</li>
+      <li><strong>Nominal variables:</strong> Categorical without order (colour, gender). Use special metrics.</li>
+      <li><strong>Ordinal variables:</strong> Categorical with order (small, medium, large). Convert to ranks then treat as interval.</li>
+      <li><strong>Mixed-type variables:</strong> Real datasets often have a mix — use weighted combination of measures.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 4.2 -->
+<div class="topic">
+  <div class="topic-title">2. Partitioning Methods – K-Means &amp; K-Medoids</div>
+
+  <div class="def">
+    <strong>Partitioning Methods</strong>
+    Divide n objects into k clusters where each object belongs to exactly one cluster. The goal is to minimise the total intra-cluster distance (within-cluster variance).
+  </div>
+
+  <div class="key-points">
+    <h4>K-Means Algorithm</h4>
+    <ul>
+      <li><strong>Step 1:</strong> Choose k (number of clusters). Randomly select k points as initial cluster centres (centroids).</li>
+      <li><strong>Step 2 – Assignment:</strong> Assign each data point to the nearest centroid (using Euclidean distance).</li>
+      <li><strong>Step 3 – Update:</strong> Recalculate the centroid of each cluster (mean of all points in the cluster).</li>
+      <li><strong>Step 4 – Repeat:</strong> Repeat steps 2–3 until centroids no longer change (convergence).</li>
+    </ul>
+  </div>
+
+  <div class="diagram">Iteration 1:              Iteration 2:              Final:
+ * *  C1  *               * * C1 *                 (●●●) C1
+   *    *                   * *                     C2 (○○○)
+       C2  *  *                  C2 *  *
+         *   *                    *   *
+
+Centroids shift until stable. Each * gets assigned to nearest C.</div>
+
+  <div class="info-grid">
+    <div class="info-card"><h5>K-Means</h5><p>Uses mean of cluster as centroid. Sensitive to outliers. Works best with spherical clusters.</p></div>
+    <div class="info-card"><h5>K-Medoids (PAM)</h5><p>Uses actual data point as centre. More robust to outliers. Slower than K-Means.</p></div>
+  </div>
+
+  <div class="exam-tip">Always mention: Time complexity of K-Means is O(nkt) where n = data points, k = clusters, t = iterations. Weakness: Must specify k in advance; sensitive to outliers and initial centroids.</div>
+</div>
+
+<!-- 4.3 -->
+<div class="topic">
+  <div class="topic-title">3. Hierarchical Clustering Methods</div>
+
+  <div class="def">
+    <strong>Hierarchical Clustering</strong>
+    Creates a hierarchy (tree) of clusters called a <strong>dendrogram</strong>. No need to specify k in advance. Can be cut at any level to get different numbers of clusters.
+  </div>
+
+  <div class="key-points">
+    <h4>Two Approaches</h4>
+    <ul>
+      <li><strong>Agglomerative (Bottom-up):</strong> Start with each point as its own cluster. Merge the two closest clusters at each step. Continue until one big cluster remains. (Most common approach.)</li>
+      <li><strong>Divisive (Top-down):</strong> Start with one big cluster containing all points. Split the cluster into smaller ones at each step. Continue until each point is its own cluster.</li>
+    </ul>
+  </div>
+
+  <div class="diagram">Dendrogram (Agglomerative Example):
+                    ┌──────────────────┐
+                    │                  │
+              ┌─────┴──────┐     ┌─────┴──────┐
+              │            │     │            │
+          ┌───┴───┐       C      D        ┌───┴───┐
+          A       B                       E       F
+
+Cut at level 2 → 2 clusters: {A,B,C} and {D,E,F}
+Cut at level 1 → 3 clusters: {A,B}, {C,D}, {E,F}</div>
+
+  <div class="key-points">
+    <h4>Linkage Methods (How to Measure Distance Between Clusters)</h4>
+    <ul>
+      <li><strong>Single Linkage (MIN):</strong> Distance = distance between the two CLOSEST points in the clusters. Tends to create chain-like clusters.</li>
+      <li><strong>Complete Linkage (MAX):</strong> Distance = distance between the two FARTHEST points. Tends to create compact, tight clusters.</li>
+      <li><strong>Average Linkage:</strong> Average distance between all pairs of points. Balance between single and complete.</li>
+      <li><strong>Ward's Method:</strong> Minimise the increase in total within-cluster variance. Most widely used.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 4.4 -->
+<div class="topic">
+  <div class="topic-title">4. Density-Based Methods (DBSCAN)</div>
+
+  <div class="def">
+    <strong>DBSCAN (Density-Based Spatial Clustering of Applications with Noise)</strong>
+    Groups together points that are closely packed together, and marks as outliers points that are in low-density regions. Does not require k to be specified. Can find clusters of arbitrary shapes.
+  </div>
+
+  <div class="key-points">
+    <h4>Key Parameters</h4>
+    <ul>
+      <li><strong>ε (Epsilon):</strong> The radius of the neighbourhood around a point.</li>
+      <li><strong>MinPts:</strong> Minimum number of points required within ε radius to form a dense region (core point).</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Types of Points in DBSCAN</h4>
+    <ul>
+      <li><strong>Core Point:</strong> Has at least MinPts neighbours within ε distance. Dense area.</li>
+      <li><strong>Border Point:</strong> Has fewer than MinPts neighbours but is within ε of a core point.</li>
+      <li><strong>Noise Point (Outlier):</strong> Neither core nor border. Isolated point.</li>
+    </ul>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card"><h5>Advantages</h5><p>No need to specify k. Finds clusters of any shape. Automatically identifies outliers/noise.</p></div>
+    <div class="info-card"><h5>Disadvantages</h5><p>Sensitive to ε and MinPts parameters. Struggles with clusters of varying density.</p></div>
+  </div>
+</div>
+
+<!-- 4.5 -->
+<div class="topic">
+  <div class="topic-title">5. Grid-Based, Model-Based &amp; High-Dimensional Clustering</div>
+
+  <div class="key-points">
+    <h4>Grid-Based Methods</h4>
+    <ul>
+      <li>Partition the data space into a grid of cells. Clustering is performed on the grid, not individual data points.</li>
+      <li>Very fast because complexity depends on grid size, not number of data points.</li>
+      <li>Example algorithms: <strong>STING</strong> (Statistical Information Grid), <strong>WaveCluster</strong>.</li>
+      <li>Best for spatial data. Less accurate for irregular cluster shapes.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Model-Based Clustering</h4>
+    <ul>
+      <li>Assumes data is generated by a mixture of underlying probability distributions (usually Gaussian/Normal distributions).</li>
+      <li>Most common: <strong>EM Algorithm (Expectation-Maximisation)</strong> for Gaussian Mixture Models (GMM).</li>
+      <li>E-Step: Estimate the probability that each point belongs to each cluster.</li>
+      <li>M-Step: Update cluster parameters (mean, variance) based on these probabilities.</li>
+      <li>Repeat until convergence.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Outlier Analysis</h4>
+    <ul>
+      <li><strong>Outlier (Anomaly):</strong> A data point that is significantly different from the rest.</li>
+      <li><strong>Statistical Approach:</strong> Points that fall outside 3 standard deviations from the mean.</li>
+      <li><strong>Distance-Based:</strong> A point is an outlier if its distance to its k nearest neighbours is greater than a threshold.</li>
+      <li><strong>Density-Based (LOF):</strong> Local Outlier Factor compares local density of a point to its neighbours. Very effective.</li>
+      <li><strong>Applications:</strong> Fraud detection, network intrusion, medical anomalies.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MODULE 5                                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="mod5">
+<div class="module-header">
+  <div class="mod-eyebrow">Module 5</div>
+  <div class="mod-title">Mining Complex <span class="accent">Data Objects</span></div>
+  <div class="mod-divider"></div>
+</div>
+
+<!-- 5.1 -->
+<div class="topic">
+  <div class="topic-title">1. Multidimensional Analysis of Complex Data Objects</div>
+
+  <p>Standard data mining works on simple tables with rows and columns. But real-world data includes complex objects — spatial maps, images, audio, documents, and websites. Each needs special mining techniques.</p>
+
+  <div class="key-points">
+    <h4>Descriptive Mining of Complex Objects</h4>
+    <ul>
+      <li><strong>Generalisation:</strong> Summarise complex data at higher abstraction levels using concept hierarchies.</li>
+      <li><strong>Characterisation:</strong> Describe the general features of a class of complex objects.</li>
+      <li><strong>Discrimination:</strong> Compare different classes of complex objects to find distinguishing features.</li>
+      <li><strong>OLAP on Complex Data:</strong> Apply roll-up, drill-down, slice/dice operations on complex data types using multidimensional models.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5.2 -->
+<div class="topic">
+  <div class="topic-title">2. Spatial Data Mining</div>
+
+  <div class="def">
+    <strong>Spatial Data Mining</strong>
+    The process of discovering interesting patterns, relationships, and knowledge from large spatial (geographical) databases. Data includes maps, GPS coordinates, satellite images, and location data.
+  </div>
+
+  <div class="key-points">
+    <h4>Tasks in Spatial Mining</h4>
+    <ul>
+      <li><strong>Spatial Characterisation:</strong> Describe the general properties of a spatial region. E.g., "What is the average income in downtown areas?"</li>
+      <li><strong>Spatial Association Rules:</strong> Find associations in spatial data. E.g., "70% of large supermarkets are within 2km of highways."</li>
+      <li><strong>Spatial Classification:</strong> Classify spatial objects based on their features. E.g., Classify land use as Residential, Commercial, or Industrial.</li>
+      <li><strong>Spatial Clustering:</strong> Group geographically close objects. E.g., Find crime hotspots in a city.</li>
+      <li><strong>Spatial Outliers:</strong> Find anomalous spatial objects. E.g., A house priced 10x higher than surrounding houses.</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <strong>Real Applications:</strong> Urban planning, disease outbreak tracking (epidemiology), earthquake prediction, retail site selection, climate analysis.
+  </div>
+</div>
+
+<!-- 5.3 -->
+<div class="topic">
+  <div class="topic-title">3. Multimedia Data Mining</div>
+
+  <div class="def">
+    <strong>Multimedia Data Mining</strong>
+    Mining knowledge from multimedia databases that contain images, audio, video, and graphics. Unlike text, multimedia data is unstructured and high-dimensional.
+  </div>
+
+  <div class="key-points">
+    <h4>Key Challenges</h4>
+    <ul>
+      <li><strong>Feature Extraction:</strong> Must convert raw media into numerical features. E.g., Image → colour histogram, texture features, shape descriptors.</li>
+      <li><strong>Semantic Gap:</strong> Difference between low-level features (pixels) and high-level meaning ("a dog"). Hard to bridge.</li>
+      <li><strong>High Dimensionality:</strong> A single image can have millions of pixels — curse of dimensionality.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Multimedia Mining Tasks</h4>
+    <ul>
+      <li><strong>Image Mining:</strong> Find patterns in image collections. Extract objects, detect faces, classify scenes. Used in medical imaging (tumour detection).</li>
+      <li><strong>Video Mining:</strong> Segment videos into scenes. Detect events (goal in football, accident in traffic footage). Content-based video retrieval.</li>
+      <li><strong>Audio Mining:</strong> Speech recognition, music classification, anomaly detection in audio streams.</li>
+      <li><strong>Content-Based Retrieval:</strong> "Find all images similar to this image" — uses visual features, not keywords.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5.4 -->
+<div class="topic">
+  <div class="topic-title">4. Text Mining</div>
+
+  <div class="def">
+    <strong>Text Mining (Text Analytics)</strong>
+    The process of deriving high-quality information and knowledge from unstructured text (documents, emails, social media posts, news articles). Combines NLP (Natural Language Processing) with data mining.
+  </div>
+
+  <div class="key-points">
+    <h4>Text Mining Process</h4>
+    <ul>
+      <li><strong>Text Preprocessing:</strong> Tokenisation (split into words), stop word removal (remove "the", "is", "and"), stemming (reduce to root: "running" → "run"), and lemmatisation.</li>
+      <li><strong>Feature Extraction:</strong> Convert text to numerical vectors. Common methods: Bag of Words (BOW), TF-IDF (Term Frequency-Inverse Document Frequency), Word2Vec.</li>
+      <li><strong>Text Classification:</strong> Categorise documents into predefined classes. E.g., Spam detection, sentiment analysis (positive/negative/neutral).</li>
+      <li><strong>Text Clustering:</strong> Group similar documents without predefined categories. E.g., Group news articles by topic.</li>
+      <li><strong>Information Extraction:</strong> Extract structured facts from unstructured text. E.g., Extract names, dates, locations from news articles.</li>
+      <li><strong>Summarisation:</strong> Automatically produce a short summary of a long document.</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <strong>TF-IDF Explained Simply:</strong> A word is important if it appears many times in one document (TF = Term Frequency) but NOT in many other documents (IDF = Inverse Document Frequency). Common words like "the" appear everywhere → low IDF → low importance. Rare domain-specific words → high IDF → high importance.
+  </div>
+</div>
+
+<!-- 5.5 -->
+<div class="topic">
+  <div class="topic-title">5. Mining the World Wide Web (Web Mining)</div>
+
+  <div class="def">
+    <strong>Web Mining</strong>
+    The process of using data mining techniques to automatically discover and extract information from web documents and services. The web is the world's largest data repository — web mining extracts knowledge from it.
+  </div>
+
+  <div class="key-points">
+    <h4>Three Types of Web Mining</h4>
+    <ul>
+      <li><strong>Web Content Mining:</strong> Mining the actual content (text, images, audio, video) of web pages. Similar to text mining and multimedia mining but applied to web pages. Extracts useful information from the raw content of web documents.</li>
+      <li><strong>Web Structure Mining:</strong> Mining the hyperlink structure of the web. The web is a giant graph — pages are nodes, hyperlinks are edges. Algorithms like <strong>PageRank</strong> (used by Google) and <strong>HITS</strong> analyse this structure to determine page importance and authority.</li>
+      <li><strong>Web Usage Mining:</strong> Mining web server log files to discover user browsing patterns. Analyses which pages users visit, in what order, for how long. Used for: website personalisation, e-commerce recommendation systems, improving web design.</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Type</th><th>Data Source</th><th>What's Mined</th><th>Application</th></tr>
+      <tr><td>Web Content Mining</td><td>Web pages</td><td>Text, images, data</td><td>Search engines, info retrieval</td></tr>
+      <tr><td>Web Structure Mining</td><td>Hyperlinks</td><td>Page relationships, authority</td><td>PageRank, link analysis</td></tr>
+      <tr><td>Web Usage Mining</td><td>Server logs, cookies</td><td>User behaviour patterns</td><td>Recommendations, personalisation</td></tr>
+    </table>
+  </div>
+
+  <div class="key-points">
+    <h4>PageRank Algorithm (Web Structure Mining)</h4>
+    <ul>
+      <li>Developed by Larry Page and Sergey Brin (founders of Google).</li>
+      <li>A page is important if many important pages link to it.</li>
+      <li>PageRank is calculated iteratively — each page distributes its rank equally to all pages it links to.</li>
+      <li>Pages with high in-degree (many links pointing to them) from high-rank pages get the highest PageRank score.</li>
+    </ul>
+  </div>
+
+  <div class="key-points">
+    <h4>Challenges in Web Mining</h4>
+    <ul>
+      <li><strong>Scale:</strong> Billions of pages — algorithms must be highly scalable.</li>
+      <li><strong>Noise:</strong> Ads, navigation menus, and boilerplate text must be filtered out.</li>
+      <li><strong>Dynamic content:</strong> Web pages change constantly — mining results can become outdated quickly.</li>
+      <li><strong>Privacy:</strong> Web usage mining raises ethical concerns about tracking user behaviour.</li>
+      <li><strong>Multilingual content:</strong> Web pages exist in thousands of languages — language barriers complicate mining.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">For a 7-mark web mining answer: Define web mining (1 mark) + explain all 3 types with examples (4 marks) + PageRank explanation (1 mark) + challenges (1 mark). Perfect structure!</div>
+</div>
+</section>
+
+<!-- Quick Revision Summary -->
+<section style="margin: 60px 0;">
+  <div style="background:var(--ink);color:var(--paper);padding:48px 40px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--gold);margin-bottom:16px;">QUICK REVISION</div>
+    <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;margin-bottom:28px;">Key Formulas &amp; Definitions</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:8px;">ASSOCIATION RULES</div>
+        <div style="font-size:13px;line-height:1.8;">Support = (A∩B) / Total<br>Confidence = (A∩B) / A<br>Lift = Confidence / Support(B)</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:8px;">CLASSIFICATION</div>
+        <div style="font-size:13px;line-height:1.8;">Precision = TP/(TP+FP)<br>Recall = TP/(TP+FN)<br>F1 = 2×P×R/(P+R)</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:8px;">OLAP OPERATIONS</div>
+        <div style="font-size:13px;line-height:1.8;">Roll-up → Aggregate<br>Drill-down → Detailed<br>Slice → 1 dimension fixed<br>Dice → Multiple ranges</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:8px;">DW SCHEMAS</div>
+        <div style="font-size:13px;line-height:1.8;">Star → 1 Fact + Dims<br>Snowflake → Normalised<br>Constellation → Multi-Fact</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:8px;">WEB MINING TYPES</div>
+        <div style="font-size:13px;line-height:1.8;">Content → Page text/images<br>Structure → Hyperlinks/PageRank<br>Usage → Server logs</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:8px;">CLUSTERING</div>
+        <div style="font-size:13px;line-height:1.8;">K-Means → Partitioning<br>DBSCAN → Density-based<br>Hierarchical → Dendrogram<br>GMM → Model-based</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  Data Warehousing &amp; Mining · Complete Study Notes · All 5 Modules · 7-Mark Answers
+</footer>
+
+</body>
+</html>
